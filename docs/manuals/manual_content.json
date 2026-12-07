@@ -1,6 +1,6 @@
 {
   "app": "AI Character Sheet Maker",
-  "version": "1.6.3",
+  "version": "1.6.4",
   "stem": "character-sheet-maker",
   "manual": [
     {
@@ -213,6 +213,10 @@
       "title": "MCPで操作する",
       "lead": "起動バッチからローカル版を開き、画面上部に接続状態を表示します。",
       "blocks": [
+        [
+          "text",
+          "初回は、インターネットに接続してソースZIPをすべて展開し、start_character_sheet_app.bat をダブルクリックします。バッチがNode.js・アプリの依存関係・MCP接続用のビルドを準備して、アプリを開きます。"
+        ],
         [
           "heading",
           "接続と停止"
@@ -460,5 +464,6 @@
         ]
       ]
     }
-  ]
+  ],
+  "editionDate": "2026年12月7日"
 }
