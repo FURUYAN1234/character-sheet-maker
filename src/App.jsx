@@ -22,7 +22,7 @@ import {
 } from './lib/png-character-sheet-metadata';
 import FieldInput from './components/FieldInput';
 
-const SYSTEM_VERSION = "1.6.4";
+const SYSTEM_VERSION = "1.6.5";
 const APP_NAME = "AIキャラクターシートメーカー";
 
 function ManualLinks() {

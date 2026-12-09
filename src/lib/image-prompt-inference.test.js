@@ -99,12 +99,15 @@ test('Gemini regeneration sends only prompt text, never the imported image', asy
     globalThis.fetch = async (_url, options) => {
       assert.match(_url, /\/v1beta\/interactions$/);
       body = JSON.parse(options.body);
-      return new Response(JSON.stringify({ status: 'completed', steps: [{ content: [{type: 'image', data: 'aGVsbG8=', mime_type: 'image/png'}] }] }), { status: 200 });
+      return Response.json({ status: 'completed', steps: [
+        { type: 'thought', content: [{type: 'image', data: 'dGhvdWdodA==', mime_type: 'image/png'}] },
+        { type: 'model_output', content: [{type: 'image', data: 'aGVsbG8=', mime_type: 'image/png'}] },
+      ] });
     };
     const generateImageGemini = router.generateImageAI;
     const result = await generateImageGemini('Keep a distinctive swept fringe and cropped jacket.');
     assert.equal(result.base64Img, 'aGVsbG8=');
-    assert.equal(body.model, 'gemini-nano-banana-2.1');
+    assert.equal(body.model, 'gemini-nano-banana-3');
     assert.equal(result.usedModel, body.model);
     assert.deepEqual(body.input, [{ type: 'text', text: 'Keep a distinctive swept fringe and cropped jacket.' }]);
     assert.doesNotMatch(JSON.stringify(body), /inline_data|inlineData|image_url|imageUrl/);

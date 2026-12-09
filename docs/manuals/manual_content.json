@@ -1,6 +1,6 @@
 {
   "app": "AI Character Sheet Maker",
-  "version": "1.6.4",
+  "version": "1.6.5",
   "stem": "character-sheet-maker",
   "manual": [
     {
@@ -91,7 +91,7 @@
       "blocks": [
         [
           "text",
-          "画像生成では選択プロバイダーへ設計を送ります。OpenAIはGPT Image 2.6 Sunburst / xhigh、GeminiはNano Banana 2.1を使う経路です。画像モデルの自動切替を前提にせず、エラーと利用可能性を確認してください。"
+          "画像生成では選択プロバイダーへ設計を送ります。OpenAIはGPT Image 2.6 Sunburst / xhigh、GeminiはNano Banana 3を使う経路です。画像モデルの自動切替を前提にせず、エラーと利用可能性を確認してください。"
         ],
         [
           "text",
@@ -259,7 +259,7 @@
         ],
         [
           "text",
-          "文章はOpenAIの既定GPT-6 LunaまたはGeminiの3.8 Flashから始まる候補経路です。画像はOpenAIのGPT Image 2.6 Sunburst / xhigh、GeminiのNano Banana 2.1を使います。"
+          "文章はOpenAIの既定GPT-6 LunaまたはGeminiの3.8 Flashから始まる候補経路です。画像はOpenAIのGPT Image 2.6 Sunburst / xhigh、GeminiのNano Banana 3を使います。"
         ],
         [
           "text",
@@ -465,5 +465,5 @@
       ]
     }
   ],
-  "editionDate": "2026年12月7日"
+  "editionDate": "2026年12月9日"
 }

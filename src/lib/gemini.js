@@ -32,11 +32,14 @@ export const getApiKey = () => currentApiKey;
  */
 export const diagnoseConnection = async () => {
   const fetchForWork = createApiWorkFetch();
-  if (!currentApiKey) return "API Key not set.";
+  const key = currentApiKey;
+  if (!key) return "API Key not set.";
   try {
-    const response = await fetchForWork(`https://generativelanguage.googleapis.com/v1beta/models?key=${currentApiKey}`);
+    const response = await fetchForWork('https://generativelanguage.googleapis.com/v1beta/models', {
+      headers: { 'x-goog-api-key': key },
+    });
     const data = await response.json();
-    if (data.error) return `API Error: ${data.error.message}`;
+    if (data.error) return `API Error: ${String(data.error.message ?? response.status).replaceAll(key, '[redacted]')}`;
     if (!data.models) return "No models returned by API.";
     const relevantModels = data.models
       .map(m => m.name.replace("models/", ""))
@@ -83,10 +86,10 @@ export const callGeminiText = async (prompt, onStatusUpdate, options = {}) => {
       };
 
       const response = await fetchForWork(
-        `https://generativelanguage.googleapis.com/v1beta/models/${modelId}:generateContent?key=${currentApiKey}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/${modelId}:generateContent`,
         {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", "x-goog-api-key": currentApiKey },
           body: JSON.stringify(requestBody),
           signal: controller.signal,
         }

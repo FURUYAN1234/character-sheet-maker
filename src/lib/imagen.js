@@ -3,7 +3,7 @@ import { getApiKey, diagnoseConnection } from "./gemini.js";
 
 const IMAGE_TIMEOUT_MS = 300000;
 const MODELS_TO_TRY = [
-  "gemini-nano-banana-2.1"
+  "gemini-nano-banana-3"
 ];
 
 const buildGeminiImageBody = (prompt, model) => ({
@@ -13,12 +13,12 @@ const buildGeminiImageBody = (prompt, model) => ({
 });
 
 const extractGeminiImage = (data, modelId) => {
-  const parts = data.steps?.flatMap(step => step.content || []) || [];
-  const imagePart = parts
-    .filter(part => part.type === 'image' && part.data)
-    .sort((a, b) => b.data.length - a.data.length)[0];
+  const parts = (data.steps || [])
+    .filter(step => step.type === 'model_output')
+    .flatMap(step => step.content || []);
+  const images = parts.filter(part => part.type === 'image' && part.data && part.thought !== true);
 
-  if (!imagePart) {
+  if (data.status !== 'completed' || images.length !== 1) {
     const textResponse = parts
       .map(part => part.text)
       .filter(Boolean)
@@ -28,6 +28,7 @@ const extractGeminiImage = (data, modelId) => {
     throw new Error(`Unexpected format from ${modelId}: missing image output.${suffix}`);
   }
 
+  const [imagePart] = images;
   return {
     base64Img: imagePart.data,
     mimeType: imagePart.mime_type || "image/jpeg",
