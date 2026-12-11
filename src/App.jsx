@@ -1,5 +1,5 @@
 import {beginApiWork,cancelApiWork,isCurrentApiWork,isApiWorkCancelled} from './lib/api-work.js';
-import { OPENAI_TEXT_MODELS, DEFAULT_OPENAI_TEXT_MODEL, setOpenAITextModel, getOpenAITextModelStatus } from './lib/openai';
+import { OPENAI_TEXT_MODELS, OPENAI_TEXT_PRICE_SNAPSHOT_DATE, DEFAULT_OPENAI_TEXT_MODEL, setOpenAITextModel, getOpenAITextModelStatus } from './lib/openai';
 // AIキャラクターシートメーカー V1.0 — メインアプリ
 // 完全独立アプリ。他アプリとは混ぜない。
 import React, { useState, useMemo, useCallback, useRef, useEffect } from 'react';
@@ -22,7 +22,7 @@ import {
 } from './lib/png-character-sheet-metadata';
 import FieldInput from './components/FieldInput';
 
-const SYSTEM_VERSION = "1.6.5";
+const SYSTEM_VERSION = "1.6.6";
 const APP_NAME = "AIキャラクターシートメーカー";
 
 function ManualLinks() {
@@ -874,7 +874,9 @@ const App = () => {
               <select id="openai-text-model" value={openaiTextModel} disabled={isWorking} onChange={event => { setOpenAITextModel(event.target.value); setTextModelSelection(event.target.value); setTextModelStatus('未実行'); }}>
                 {OPENAI_TEXT_MODELS.map(model => <option key={model.id} value={model.id}>{model.label} · 入力 ${model.inputPriceUsdPerM} / 出力 ${model.outputPriceUsdPerM} / 100万tokens</option>)}
               </select>
-              <p>初期選択: GPT-6 Luna。GPT-6.2 SolとGPT-6.2 Astraも選択できます。項目生成・テキストガチャは選択モデルから下位へフォールバックします。</p>
+              <p>初期選択は GPT-6 Luna です。項目生成・テキストガチャは選択モデルから下位へフォールバックします。</p>
+              <p>Standard参考単価（USD/100万トークン、{OPENAI_TEXT_PRICE_SNAPSHOT_DATE}時点）</p>
+              {openaiTextModel === 'gpt-6.3-astra' && <p>入力272,000トークン超では、要求全体に入力 $16 / キャッシュ読取 $0.80 / 出力 $60（USD/100万トークン）が適用されます。</p>}
               <p>{OPENAI_TEXT_MODELS.find(model => model.id === openaiTextModel)?.description} · 試行・採用モデルは生成ステータスに表示します。</p>
             <p aria-live="polite">{textModelStatus}</p>
             </div>

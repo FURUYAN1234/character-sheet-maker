@@ -4,8 +4,8 @@ import { DEFAULT_OPENAI_TEXT_MODEL, OPENAI_TEXT_MODELS, getTextModelRoute, setOp
 
 test('catalog defaults to Luna and never ascends from selected model', () => {
   assert.equal(DEFAULT_OPENAI_TEXT_MODEL, 'gpt-6-luna');
-  assert.equal(OPENAI_TEXT_MODELS.length, 10);
-  assert.equal(OPENAI_TEXT_MODELS[0].id, 'gpt-6.2-astra');
+  assert.equal(OPENAI_TEXT_MODELS.length, 11);
+  assert.equal(OPENAI_TEXT_MODELS[0].id, 'gpt-6.3-astra');
   const terra = OPENAI_TEXT_MODELS.find(model => model.id === 'gpt-6.1-terra');
   assert.equal(terra.inputPriceUsdPerM, 1);
   assert.equal(terra.outputPriceUsdPerM, 5);
@@ -16,9 +16,9 @@ test('catalog defaults to Luna and never ascends from selected model', () => {
   assert.throws(() => setOpenAITextModel('unknown'));
 });
 
-test('GPT-6.2 selection reaches Chat Completions with reasoning parameters and stops on authentication failure', async () => {
+test('GPT-6.3 selection reaches Chat Completions with reasoning parameters and stops on authentication failure', async () => {
   const original = globalThis.fetch; const calls = [];
-  setOpenAIApiKey('test-only'); setOpenAITextModel('gpt-6.2-astra');
+  setOpenAIApiKey('test-only'); setOpenAITextModel('gpt-6.3-astra');
   globalThis.fetch = async (_, options) => {
     calls.push(JSON.parse(options.body));
     return new Response('{}', {status: 401});
@@ -26,7 +26,7 @@ test('GPT-6.2 selection reaches Chat Completions with reasoning parameters and s
   try {
     await assert.rejects(generateFieldValueOAI('name', '名前', {}));
     assert.equal(calls.length, 1);
-    assert.equal(calls[0].model, 'gpt-6.2-astra');
+    assert.equal(calls[0].model, 'gpt-6.3-astra');
     assert.equal(calls[0].max_completion_tokens, 32768);
     assert.equal(calls[0].temperature, undefined);
   } finally { globalThis.fetch = original; setOpenAIApiKey(''); setOpenAITextModel(DEFAULT_OPENAI_TEXT_MODEL); }
