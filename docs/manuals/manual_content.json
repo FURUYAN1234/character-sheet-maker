@@ -1,6 +1,6 @@
 {
   "app": "AI Character Sheet Maker",
-  "version": "1.6.6",
+  "version": "1.6.7",
   "stem": "character-sheet-maker",
   "manual": [
     {
@@ -215,7 +215,7 @@
       "blocks": [
         [
           "text",
-          "初回は、インターネットに接続してソースZIPをすべて展開し、start_character_sheet_app.bat をダブルクリックします。バッチがNode.js・アプリの依存関係・MCP接続用のビルドを準備して、アプリを開きます。"
+          "初回は、インターネットに接続してソースZIPをすべて展開し、start_character_sheet_app.bat をダブルクリックします。バッチがNode.js・アプリの依存関係・MCP接続用のビルドを準備して、アプリを開きます。 同じバッチを再実行すると、稼働中の同じアプリの画面を開きます。"
         ],
         [
           "heading",
@@ -465,5 +465,5 @@
       ]
     }
   ],
-  "editionDate": "2026年12月12日"
+  "editionDate": "2026年12月14日"
 }
