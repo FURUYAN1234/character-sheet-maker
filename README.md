@@ -2,13 +2,13 @@
 
 [Illustrated guide / 個別解説](https://note.com/happy_duck780/n/neccbebd7d957)
 
-[Release notes / 更新内容](docs/releases/v1.6.7.md)
+[Release notes / 更新内容](docs/releases/v1.6.8.md)
 
 OpenAI field generation and text gacha now offers **GPT-6.2 Sol** and **GPT-6.2 Astra**. The initial selection is **GPT-6 Luna**. / OpenAIによる項目生成・テキストガチャに **GPT-6.2 Sol** と **GPT-6.2 Astra** を追加しました。初期選択は **GPT-6 Luna** です。
 
 Standard input / output per million tokens: GPT-6 Luna $0.10 / $0.50, GPT-6.2 Sol $2 / $10, GPT-6.2 Astra $8 / $40 (November 18, 2026). / 100万トークン当たりの通常入力／出力単価はGPT-6 Luna $0.10／$0.50、GPT-6.2 Sol $2／$10、GPT-6.2 Astra $8／$40です（2026年11月18日確認）。
 
-**Gemini model route / Geminiモデル候補**: `gemini-3.8-flash` → `gemini-3.6-flash` → `gemini-3.5-flash-lite` → `gemini-3.1-flash-lite`. Explicit stable IDs avoid the December 1, 2026 redirects; image-generation models keep their dedicated routes. / 2026年12月1日の旧モデル自動転送に依存しないよう、現行GAモデルを明示します。画像生成は専用のモデル経路を使います。
+**Gemini model route / Geminiモデル候補**: `gemini-helium` → `gemini-3.6-flash` → `gemini-3.5-flash-lite` → `gemini-3.1-flash-lite`. Explicit stable IDs avoid the December 1, 2026 redirects; image-generation models keep their dedicated routes. / 2026年12月1日の旧モデル自動転送に依存しないよう、現行GAモデルを明示します。画像生成は専用のモデル経路を使います。
 
 > **MIT License; your outputs remain yours.** You may use, modify, redistribute and sell the app, including in paid products and services, without individual permission from FURU. Retain the copyright and MIT license notices in copies or substantial portions of the software. External API fees and third-party terms are separate. / **アプリはMITライセンス。成果物の権利は従来どおり利用者に帰属します。** アプリの利用・改変・再配布・販売、有料商品やサービスへの組み込みに、FURUへの個別許可は不要です。ソフトウェアの複製または重要な部分には著作権表示とMITの許諾表示を残してください。外部API料金と第三者の条件は別です。
 
@@ -32,7 +32,7 @@ Japanese A4 guides cover application operation and OpenAI / Gemini API setup. / 
 
 
 
-![Version](https://img.shields.io/badge/version-1.6.7-4f46e5)
+![Version](https://img.shields.io/badge/version-1.6.8-4f46e5)
 ![Framework](https://img.shields.io/badge/framework-React%2019%20%2F%20Vite%206-646cff)
 ![AI](https://img.shields.io/badge/AI-Gemini%20%2F%20OpenAI-f97316)
 ![Output](https://img.shields.io/badge/output-1120x1584%20PNG-10b981)
@@ -55,13 +55,13 @@ AI Character Sheet Maker creates structured character reference sheets from doze
 
 ## Current Release Line / 現行仕様
 
-Version **v1.6.7** is a browser-based React/Vite app with session-only API keys, dual Gemini/OpenAI routing, A/B comparison, parameter locks, deterministic Japanese profile typesetting for form-driven sheets, automatically named prompt-file downloads, exact `1120x1584` output, and provenance watermarking. It also embeds versioned design JSON in generated PNGs so the exact prompt can be restored later. / **v1.6.7** はブラウザ上で動作する React/Vite アプリで、セッション限定APIキー、Gemini/OpenAIの切り替え、A/B比較、項目ロック、フォーム生成時の日本語プロフィール決定的文字合成、自動命名されるプロンプトファイルの直接ダウンロード、1120x1584の固定出力、来歴ウォーターマークを備えています。生成PNGにはバージョン付き設計JSONも埋め込み、後から正確なプロンプトを復元できます。
+Version **v1.6.8** is a browser-based React/Vite app with session-only API keys, dual Gemini/OpenAI routing, A/B comparison, parameter locks, deterministic Japanese profile typesetting for form-driven sheets, automatically named prompt-file downloads, exact `1120x1584` output, and provenance watermarking. It also embeds versioned design JSON in generated PNGs so the exact prompt can be restored later. / **v1.6.8** はブラウザ上で動作する React/Vite アプリで、セッション限定APIキー、Gemini/OpenAIの切り替え、A/B比較、項目ロック、フォーム生成時の日本語プロフィール決定的文字合成、自動命名されるプロンプトファイルの直接ダウンロード、1120x1584の固定出力、来歴ウォーターマークを備えています。生成PNGにはバージョン付き設計JSONも埋め込み、後から正確なプロンプトを復元できます。
 
 | Area / 領域 | Current behavior / 現行挙動 |
 |---|---|
 | App version / バージョン | `1.5.6`, displayed in the API gate, header, footer, and watermark.  / APIゲート、ヘッダー、フッター、透かしに1.5.6を表示します。|
 | API key handling / APIキー | Memory-only. Keys are not written to localStorage, source files, or output images.  / メモリ限定。キーをlocalStorage、ソース、出力画像へ書き込みません。|
-| Gemini text / Geminiテキスト | `gemini-3.8-flash` → `gemini-3.6-flash` → `gemini-3.5-flash-lite` → `gemini-3.1-flash-lite` |
+| Gemini text / Geminiテキスト | `gemini-helium` → `gemini-3.6-flash` → `gemini-3.5-flash-lite` → `gemini-3.1-flash-lite` |
 | Gemini image / Gemini画像 | `gemini-nano-banana-3` |
 | OpenAI text / OpenAIテキスト | Select from all 10 models; default gpt-6-luna, downward fallback from the selection. / 全10モデルから選択（既定 `gpt-6-luna`、選択から下位のみ） |
 | OpenAI image / OpenAI画像 | `gpt-image-2.6-sunburst` (`xhigh`); no automatic model fallback / 自動モデル切替なし |
@@ -216,7 +216,7 @@ Gemini is used for both text assistance and image generation. The text layer use
 Text fallback: / 文章モデルの切替：
 
 ```text
-gemini-3.8-flash
+gemini-helium
 -> gemini-3.6-flash
 -> gemini-3.5-flash-lite
 -> gemini-3.1-flash-lite
@@ -470,6 +470,12 @@ This app is one component in a broader AI-assisted manga and story production wo
 Nano Banana 3 Standard output at 1K / 2K / 4K is USD 0.0336 / 0.0504 / 0.113 per image, plus input and any text/thinking usage. / Nano Banana 3の通常画像出力は1K／2K／4Kで1枚当たり0.0336／0.0504／0.113米ドルです。入力やテキスト・推論の料金は別途かかります（2026年12月9日確認）。 [Gemini official pricing / Gemini公式料金](https://aistudio.google.com/docs/pricing#gemini-nano-banana-3)
 
 ## Changelog / 更新履歴
+
+### v1.6.8 (2026-12-27)
+
+Gemini now starts with **Gemini Helium** (`gemini-helium`) for text and reference image analysis. / Gemini利用時は文章と参考画像の解析に **Gemini Helium**（`gemini-helium`）を最初に使います。
+
+[Standard pricing / 標準料金](https://aistudio.google.com/docs/pricing#gemini-helium) (2026-12-27) — USD per million tokens / 100万トークンあたりの米ドル単価。Input / 入力 $1.50 · Cached input / キャッシュ入力 $0.075 · Output including thinking / 思考を含む出力 $7.50.
 
 ### v1.6.7 (2026-12-14)
 

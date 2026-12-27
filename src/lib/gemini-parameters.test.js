@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {callGeminiText,inferPromptFromImage,setApiKey} from './gemini.js';
 
 test('current Gemini fallback visits only supported stable text models', async () => {
-  const expected=['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite','gemini-3.1-flash-lite'];
+  const expected=['gemini-helium','gemini-3.6-flash','gemini-3.5-flash-lite','gemini-3.1-flash-lite'];
   const saved=globalThis.fetch, attempted=[];
   setApiKey('test-only');
   globalThis.fetch=async(url)=>{

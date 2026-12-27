@@ -7,7 +7,7 @@ import {createApiWorkFetch,throwIfApiWorkCancelled} from './api-work.js';
 
 // テキストのみリクエスト用 (シナリオ生成等): 現行GAモデルを明示し、旧モデルへの自動転送に依存しない
 const TEXT_MODEL_IDS = [
-    "gemini-3.8-flash",
+    "gemini-helium",
     "gemini-3.6-flash",
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite"
@@ -15,7 +15,7 @@ const TEXT_MODEL_IDS = [
 
 // 画像付きリクエスト用 (キャラクターシート認識等): 現行GAモデルを明示
 const IMAGE_MODEL_IDS = [
-    "gemini-3.8-flash",
+    "gemini-helium",
     "gemini-3.6-flash",
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite"
